@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dark Video AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;
+ background:#10131d;color:white;
+ font-family:Arial,sans-serif;
+}
+.container{max-width:500px;margin:auto}
+h1{text-align:center;color:#b99aff}
+.subtitle{text-align:center;color:#aaa}
+.card{
+ background:#202638;padding:18px;
+ border-radius:16px;margin-top:18px;
+}
+label{display:block;margin:14px 0 8px}
+input,textarea,select{
+ width:100%;padding:13px;border:0;
+ border-radius:9px;background:#30394d;
+ color:white;font-size:16px;
+}
+textarea{min-height:100px}
+button{
+ width:100%;padding:15px;margin-top:16px;
+ border:0;border-radius:10px;
+ background:#8659cf;color:white;
+ font-size:17px;font-weight:bold;
+}
+.preview{
+ width:100%;margin-top:12px;
+ border-radius:12px;display:none;
+}
+.note{color:#aaa;font-size:13px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🌑 DARK VIDEO AI</h1>
+<p class="subtitle">Создание видео из фотографий</p>
+
+<div class="card">
+<label>1. Выбери фотографию</label>
+<input type="file" id="photo" accept="image/*">
+<img id="preview" class="preview">
+
+<label>2. Опиши движение</label>
+<textarea id="prompt" placeholder="Например: человек медленно поворачивает голову, огонь мерцает, камера плавно приближается..."></textarea>
+
+<label>3. Формат видео</label>
+<select id="format">
+<option value="9:16">Вертикальный 9:16 — Shorts</option>
+<option value="16:9">Горизонтальный 16:9 — YouTube</option>
+</select>
+
+<label>4. Длительность</label>
+<select id="duration">
+<option value="5">5 секунд</option>
+<option value="8">8 секунд</option>
+<option value="10">10 секунд</option>
+</select>
+
+<button onclick="generate()">СОЗДАТЬ ВИДЕО</button>
+<p id="status" class="note">
+Загрузи фотографию и опиши желаемое движение.
+</p>
+</div>
+</div>
+
+<script>
+const photo=document.getElementById('photo');
+photo.addEventListener('change',function(){
+ const file=this.files[0];
+ if(file){
+  const preview=document.getElementById('preview');
+  preview.src=URL.createObjectURL(file);
+  preview.style.display='block';
+ }
+});
+
+function generate(){
+ const file=photo.files[0];
+ const prompt=document.getElementById('prompt').value;
+ if(!file){
+  alert('Сначала выбери фотографию!');
+  return;
+ }
+ if(!prompt.trim()){
+  alert('Напиши описание движения!');
+  return;
+ }
+ document.getElementById('status').innerText=
+ 'Фотография выбрана. Следующий этап — подключение движка генерации видео.';
+}
+</script>
+</body>
+</html>
